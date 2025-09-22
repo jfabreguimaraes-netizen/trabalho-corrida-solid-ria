@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Corrida Solidária 5K</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #00ff90;
+      --azul: #0099ff;
+      --azul-escuro: #003366;
+      --preto: #181824;
+      --branco: #fff;
+      --destaque: #00ffcc;
+    }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(135deg, var(--preto) 0%, var(--azul-escuro) 100%);
+      color: var(--branco);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, var(--azul) 60%, var(--verde) 100%);
+      color: var(--branco);
+      padding: 44px 20px 32px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--verde);
+      box-shadow: 0 4px 24px #001a0d44;
+      position: relative;
+      overflow: hidden;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.7em;
+      color: var(--verde);
+      text-shadow: 0 2px 18px var(--azul-escuro);
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 1.2em;
+      color: #e0ffe0;
+      margin-top: 10px;
+      font-weight: 400;
+    }
+    .marketing {
+      max-width: 700px;
+      margin: 40px auto 0 auto;
+      padding: 28px 24px 24px 24px;
+      background: linear-gradient(90deg, #003366 60%, #00cc66 100%);
+      border-radius: 14px;
+      box-shadow: 0 4px 24px #001a0d44;
+      border: 2px solid #00cc66;
+      text-align: center;
+    }
+    .marketing h1 {
+      color: #00ffcc;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 18px #00cc6680;
+      letter-spacing: 1px;
+    }
+    .marketing h2 {
+      color: #00ffcc;
+      font-size: 2em;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px #00cc6680;
+    }
+    .marketing p {
+      font-size: 1.18em;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .beneficios {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      margin: 24px 0 10px 0;
+    }
+    .beneficio {
+      background: rgba(0,255,204,0.10);
+      border: 1.5px solid #00ffcc;
+      border-radius: 10px;
+      padding: 18px 14px;
+      min-width: 140px;
+      max-width: 200px;
+      color: #fff;
+      font-size: 1em;
+      font-weight: 600;
+      box-shadow: 0 2px 8px #00336644;
+    }
+    .cta-btn {
+      margin-top: 18px;
+      padding: 16px 40px;
+      background: linear-gradient(90deg,#00ffcc 60%,#00cc66 100%);
+      color: #181824;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.15em;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 2px 12px #00ffcc88;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+      text-shadow: 0 2px 8px #fff8;
+    }
+    .cta-btn:hover {
+      background: linear-gradient(90deg,#00cc66 60%,#00ffcc 100%);
+      color: #003366;
+      transform: scale(1.04);
+    }
+    .form-box {
+      margin-top: 36px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      background: rgba(0,0,0,0.25);
+      padding: 24px 18px 18px 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #00336644;
+    }
+    .form-box h3 {
+      color: #00ffcc;
+      text-align: center;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 8px #003366;
+    }
+    .wavy-label {
+      display: inline-block;
+      position: relative;
+      font-size: 1.08em;
+      cursor: pointer;
+      transition: color 0.3s;
+      margin-bottom: 2px;
+    }
+    .wavy-label span {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    .wavy-label:hover span,
+    .wavy-label:focus-within span {
+      animation: wave 0.7s infinite alternate;
+    }
+    @keyframes wave {
+      0% { transform: translateY(0);}
+      20% { transform: translateY(-4px);}
+      40% { transform: translateY(4px);}
+      60% { transform: translateY(-4px);}
+      80% { transform: translateY(4px);}
+      100% { transform: translateY(0);}
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: 1px solid #00cc66;
+      background: #0a1a0a;
+      color: #fff;
+      font-size: 1em;
+      transition: border 0.2s, background 0.2s;
+    }
+    input:focus, select:focus {
+      border: 2px solid #0099ff;
+      outline: none;
+      background: #003366;
+    }
+    .form-box button[type="submit"] {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px 0;
+      background: linear-gradient(90deg,#00cc66 60%,#0077cc 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1em;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #00336688;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-box button[type="submit"]:hover {
+      background: linear-gradient(90deg,#0077cc 60%,#00cc66 100%);
+    }
+    #mensagem {
+      display: none;
+      background: #0a1a0a;
+      color: #00ffcc;
+      border: 1.5px solid #00cc66;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #00336688;
+      margin-top: 16px;
+    }
+    @media (max-width: 700px) {
+      .marketing, .form-box { max-width: 98vw; }
+      .beneficios { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Corrida Solidária 5K</h1>
+    <p>Participe da nossa corrida e ajude quem precisa!</p>
+  </header>
+  <section class="marketing">
+    <h1>Corrida Solidária 5K - Corra, Doe e Transforme Vidas!</h1>
+    <h2>Transforme seus passos em solidariedade!</h2>
+    <p>
+      Venha correr, se emocionar e fazer a diferença!<br>
+      A <strong>Corrida Solidária 5K</strong> une saúde, diversão e impacto social.<br>
+      <span style="color:#00ffcc;font-weight:700;">Inscreva-se, doe 2kg de alimento e ajude centenas de famílias!</span>
+    </p>
+    <div class="beneficios">
+      <div class="beneficio">
+        <span style="font-size:1.7em;">🏅</span><br>
+        Medalha exclusiva para todos os participantes
+      </div>
+      <div class="beneficio">
+        <span style="font-size:1.7em;">🎽</span><br>
+        Kit atleta com camiseta, número e brindes
+      </div>
+      <div class="beneficio">
+        <span style="font-size:1.7em;">💚</span><br>
+        Doe e ajude instituições locais de caridade
+      </div>
+      <div class="beneficio">
+        <span style="font-size:1.7em;">🎉</span><br>
+        Música, sorteios e muita animação no evento
+      </div>
+    </div>
+    <button class="cta-btn" onclick="document.getElementById('formInscricao').scrollIntoView({behavior:'smooth'})">
+      Quero me inscrever agora!
+    </button>
+    <form id="formInscricao" class="form-box" autocomplete="off">
+      <h3>Inscreva-se aqui</h3>
+      <label for="nome" class="wavy-label" style="color:#00ffcc;font-weight:bold;">Nome Completo:</label>
+      <input type="text" id="nome" name="nome" required>
+      <label for="email" class="wavy-label" style="color:#00ffcc;font-weight:bold;">E-mail:</label>
+      <input type="email" id="email" name="email" required>
+      <label for="idade" class="wavy-label" style="color:#00ffcc;font-weight:bold;">Idade:</label>
+      <input type="number" id="idade" name="idade" min="10" required>
+      <label for="sexo" class="wavy-label" style="color:#00ffcc;font-weight:bold;">Sexo:</label>
+      <select id="sexo" name="sexo" required>
+        <option value="">Selecione</option>
+        <option value="feminino">Feminino</option>
+        <option value="masculino">Masculino</option>
+        <option value="outro">Outro</option>
+        <option value="nao_informar">Prefiro não informar</option>
+      </select>
+      <button type="submit">Enviar Inscrição</button>
+      <div id="mensagem"></div>
+    </form>
+  </section>
+  <script>
+    // Efeito de letras animadas nos labels
+    document.querySelectorAll('.wavy-label').forEach(label => {
+      if (!label.dataset.processed) {
+        const text = label.textContent;
+        label.innerHTML = '';
+        for (let i = 0; i < text.length; i++) {
+          const span = document.createElement('span');
+          span.textContent = text[i];
+          span.style.transitionDelay = (i * 0.03) + 's';
+          label.appendChild(span);
+        }
+        label.dataset.processed = "true";
+      }
+    });
+
+    // Mensagem de inscrição
+    const form = document.getElementById('formInscricao');
+    const mensagem = document.getElementById('mensagem');
+    if(form){
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nome = form.nome.value;
+        mensagem.style.display = 'block';
+        mensagem.innerHTML = `<strong>Inscrição realizada com sucesso!</strong><br>Olá, ${nome}! Lembre-se de levar <strong>2kg de alimento</strong> no dia da corrida para entregar na barraca de doações.`;
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
